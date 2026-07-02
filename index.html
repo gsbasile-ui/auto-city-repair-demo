@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auto City Repair Website Concept</title>
+  <meta name="description" content="Private TechVision concept demo for Auto City Repair in Altamonte Springs, FL.">
+  <style>
+    :root {
+      --ink: #15191d;
+      --muted: #626d78;
+      --paper: #ffffff;
+      --soft: #f3f5f2;
+      --line: #d9ded7;
+      --green: #24594f;
+      --green-dark: #153832;
+      --gold: #d6a436;
+      --red: #b13d2e;
+      --charcoal: #20282d;
+      --shadow: 0 18px 42px rgba(21, 25, 29, 0.13);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--soft);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .concept-bar {
+      background: var(--charcoal);
+      color: #f7faf8;
+      padding: 9px 18px;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(21, 25, 29, 0.94);
+      color: #ffffff;
+      backdrop-filter: blur(12px);
+    }
+
+    .nav {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: var(--gold);
+      color: var(--ink);
+      font-weight: 900;
+    }
+
+    .brand strong,
+    .brand span {
+      display: block;
+      white-space: nowrap;
+    }
+
+    .brand strong {
+      font-size: 18px;
+      letter-spacing: 0;
+    }
+
+    .brand span {
+      color: #cbd5d0;
+      font-size: 13px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      padding: 10px 14px;
+      text-decoration: none;
+      font-weight: 800;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .button.primary {
+      background: var(--gold);
+      color: var(--ink);
+    }
+
+    .button.secondary {
+      border-color: rgba(255, 255, 255, 0.32);
+      color: #ffffff;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 650px;
+      display: grid;
+      align-items: stretch;
+      color: #ffffff;
+      background: #15191d;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(12, 17, 20, 0.92) 0%, rgba(12, 17, 20, 0.72) 42%, rgba(12, 17, 20, 0.2) 100%),
+        url("assets/repair-bay-hero.png") center right / cover no-repeat;
+    }
+
+    .hero-inner {
+      position: relative;
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 76px 0 58px;
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(300px, 0.45fr);
+      gap: 36px;
+      align-items: end;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 5px 11px;
+      color: #e9f0ec;
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 18px 0 18px;
+      font-size: clamp(42px, 7vw, 82px);
+      line-height: 0.95;
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      max-width: 660px;
+      margin-bottom: 28px;
+      color: #dce4df;
+      font-size: 19px;
+      line-height: 1.55;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .proof-panel {
+      align-self: end;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 8px;
+      padding: 18px;
+      background: rgba(12, 17, 20, 0.68);
+      box-shadow: var(--shadow);
+    }
+
+    .proof-panel h2 {
+      margin-bottom: 12px;
+      color: #ffffff;
+      font-size: 20px;
+      letter-spacing: 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .stat {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 26px;
+      color: var(--gold);
+    }
+
+    .stat span {
+      color: #dce4df;
+      font-size: 13px;
+    }
+
+    main {
+      background: var(--soft);
+    }
+
+    section {
+      padding: 76px 0;
+    }
+
+    .wrap {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(280px, 0.55fr);
+      gap: 34px;
+      align-items: end;
+      margin-bottom: 28px;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .section-head p,
+    .lead {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .service {
+      min-height: 198px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 20px;
+      background: var(--paper);
+      box-shadow: 0 8px 24px rgba(21, 25, 29, 0.05);
+    }
+
+    .service-kicker {
+      display: inline-block;
+      margin-bottom: 18px;
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .service h3 {
+      margin-bottom: 9px;
+      font-size: 22px;
+      letter-spacing: 0;
+    }
+
+    .service p {
+      margin-bottom: 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(330px, 0.55fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .steps {
+      display: grid;
+      gap: 12px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      background: var(--paper);
+    }
+
+    .step-num {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: var(--green);
+      color: #ffffff;
+      font-weight: 900;
+    }
+
+    .step h3 {
+      margin-bottom: 5px;
+      font-size: 18px;
+      letter-spacing: 0;
+    }
+
+    .step p {
+      margin-bottom: 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .quote-box {
+      position: sticky;
+      top: 92px;
+      border-radius: 8px;
+      padding: 22px;
+      background: var(--green-dark);
+      color: #ffffff;
+      box-shadow: var(--shadow);
+    }
+
+    .quote-box h2 {
+      font-size: 28px;
+    }
+
+    .quote-box p {
+      color: #dbe7e3;
+      line-height: 1.55;
+    }
+
+    form {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    label {
+      display: grid;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #edf5f2;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      padding: 12px 12px;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+      font: inherit;
+    }
+
+    textarea {
+      min-height: 94px;
+      resize: vertical;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #c4d1cc;
+    }
+
+    .form-note {
+      min-height: 20px;
+      margin: 3px 0 0;
+      color: #f7df9b;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .location-band {
+      background: #ffffff;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .contact-item {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      background: #fbfcfb;
+    }
+
+    .contact-item span {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .contact-item strong,
+    .contact-item a {
+      display: block;
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 900;
+      text-decoration: none;
+      line-height: 1.35;
+    }
+
+    footer {
+      padding: 24px 0 92px;
+      background: var(--charcoal);
+      color: #cbd5d0;
+      font-size: 13px;
+    }
+
+    footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    footer a {
+      color: #ffffff;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .mobile-call {
+      position: fixed;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      z-index: 30;
+      display: none;
+      min-height: 54px;
+      border-radius: 8px;
+      align-items: center;
+      justify-content: center;
+      background: var(--gold);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 900;
+      box-shadow: 0 14px 38px rgba(21, 25, 29, 0.28);
+    }
+
+    @media (max-width: 920px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 13px 0;
+      }
+
+      .nav-actions {
+        width: 100%;
+        justify-content: stretch;
+      }
+
+      .nav-actions .button {
+        flex: 1;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero::before {
+        background:
+          linear-gradient(180deg, rgba(12, 17, 20, 0.9) 0%, rgba(12, 17, 20, 0.72) 60%, rgba(12, 17, 20, 0.38) 100%),
+          url("assets/repair-bay-hero.png") center / cover no-repeat;
+      }
+
+      .hero-inner,
+      .section-head,
+      .split,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-inner {
+        padding: 54px 0 38px;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .quote-box {
+        position: static;
+      }
+
+      .mobile-call {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .concept-bar {
+        text-align: left;
+      }
+
+      .brand span {
+        white-space: normal;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .hero-copy {
+        font-size: 17px;
+      }
+
+      section {
+        padding: 52px 0;
+      }
+
+      .services-grid,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .step {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="concept-bar">Private website concept prepared by TechVision for Auto City Repair. Not the official business website.</div>
+
+  <header class="topbar">
+    <nav class="nav" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="Auto City Repair concept home">
+        <span class="brand-mark">AC</span>
+        <span>
+          <strong>Auto City Repair</strong>
+          <span>Altamonte Springs auto repair</span>
+        </span>
+      </a>
+      <div class="nav-actions">
+        <a class="button secondary" href="#services">Services</a>
+        <a class="button secondary" href="#quote">Request a quote</a>
+        <a class="button primary" href="tel:4077747771">Call (407) 774-7771</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">4.5 stars from 105 Google reviews</span>
+        <h1>Auto repair calls should not get lost between Google and the shop.</h1>
+        <p class="hero-copy">A clean website concept for Auto City Repair that gives local drivers a fast way to call, request help, and understand the next step before they bring the car in.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="tel:4077747771">Call the shop</a>
+          <a class="button secondary" href="#quote">Request service</a>
+        </div>
+      </div>
+
+      <aside class="proof-panel" aria-labelledby="proof-heading">
+        <h2 id="proof-heading">Why this site would matter</h2>
+        <div class="stats">
+          <div class="stat">
+            <strong>105</strong>
+            <span>existing review signals</span>
+          </div>
+          <div class="stat">
+            <strong>4.5</strong>
+            <span>Google rating</span>
+          </div>
+          <div class="stat">
+            <strong>1 tap</strong>
+            <span>from mobile search to call</span>
+          </div>
+          <div class="stat">
+            <strong>24/7</strong>
+            <span>quote request capture</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <main>
+    <section id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Make the common repair decisions easy.</h2>
+            <p class="lead">Most drivers are not browsing. They have a noise, warning light, maintenance need, or car problem and want to know whether to call now.</p>
+          </div>
+          <p>This concept turns the home page into a simple path: choose the issue, call the shop, or send enough information for follow-up.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service">
+            <span class="service-kicker">01</span>
+            <h3>Diagnostics</h3>
+            <p>Help drivers describe warning lights, noises, and performance problems before they arrive.</p>
+          </article>
+          <article class="service">
+            <span class="service-kicker">02</span>
+            <h3>Brake service</h3>
+            <p>Give urgent brake concerns a direct call path from mobile search.</p>
+          </article>
+          <article class="service">
+            <span class="service-kicker">03</span>
+            <h3>Maintenance</h3>
+            <p>Make routine service requests easier to submit without waiting on hold.</p>
+          </article>
+          <article class="service">
+            <span class="service-kicker">04</span>
+            <h3>Engine help</h3>
+            <p>Collect the key symptoms early so the shop can guide the next step.</p>
+          </article>
+          <article class="service">
+            <span class="service-kicker">05</span>
+            <h3>A/C concerns</h3>
+            <p>Give Florida drivers a clear path for cooling problems and seasonal repairs.</p>
+          </article>
+          <article class="service">
+            <span class="service-kicker">06</span>
+            <h3>Electrical issues</h3>
+            <p>Route battery, starter, alternator, and light concerns into one clear request flow.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="quote" class="location-band">
+      <div class="wrap split">
+        <div>
+          <div class="section-head" style="display:block;margin-bottom:24px;">
+            <h2>From search to scheduled conversation.</h2>
+            <p class="lead">The goal is not a prettier page. The goal is more drivers taking the next step instead of clicking back to another shop.</p>
+          </div>
+
+          <div class="steps">
+            <article class="step">
+              <span class="step-num">1</span>
+              <div>
+                <h3>Driver finds Auto City Repair</h3>
+                <p>Google profile, map search, or referral traffic lands on a page built for phone-first action.</p>
+              </div>
+            </article>
+            <article class="step">
+              <span class="step-num">2</span>
+              <div>
+                <h3>They call or submit the issue</h3>
+                <p>The page gives a direct call button and a short request form for people who cannot call right away.</p>
+              </div>
+            </article>
+            <article class="step">
+              <span class="step-num">3</span>
+              <div>
+                <h3>The shop gets cleaner context</h3>
+                <p>Name, phone, vehicle, service need, and symptoms are captured before the follow-up conversation.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <aside class="quote-box" aria-labelledby="quote-heading">
+          <h2 id="quote-heading">Request service</h2>
+          <p>This form shows the kind of intake Auto City Repair could collect from website visitors.</p>
+          <form id="request-form">
+            <label>
+              Name
+              <input name="name" autocomplete="name" placeholder="Your name">
+            </label>
+            <label>
+              Phone
+              <input name="phone" autocomplete="tel" placeholder="Best number to call">
+            </label>
+            <label>
+              Vehicle
+              <input name="vehicle" placeholder="Year, make, and model">
+            </label>
+            <label>
+              Service need
+              <select name="service">
+                <option>Diagnostics / warning light</option>
+                <option>Brake concern</option>
+                <option>Maintenance</option>
+                <option>A/C issue</option>
+                <option>Engine concern</option>
+                <option>Other repair</option>
+              </select>
+            </label>
+            <label>
+              What is happening?
+              <textarea name="message" placeholder="Tell us what changed, when it started, and whether the car is safe to drive."></textarea>
+            </label>
+            <button class="button primary" type="submit">Submit demo request</button>
+            <p class="form-note" id="form-note" aria-live="polite"></p>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Clear contact paths for drivers nearby.</h2>
+            <p class="lead">A local repair site should make the next action obvious from every screen, especially on mobile.</p>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-item">
+            <span>Phone</span>
+            <a href="tel:4077747771">(407) 774-7771</a>
+          </div>
+          <div class="contact-item">
+            <span>Address</span>
+            <a href="https://maps.google.com/?cid=1677394764828312957&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noreferrer">1101 W State Rd 436, Altamonte Springs, FL 32714</a>
+          </div>
+          <div class="contact-item">
+            <span>Reviews</span>
+            <strong>4.5 rating from 105 reviews</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Private concept demo by TechVision. Built for outreach review only.</span>
+      <a href="https://www.instagram.com/gsotobasile/" target="_blank" rel="noreferrer">Giancarlo Soto Basile</a>
+    </div>
+  </footer>
+
+  <a class="mobile-call" href="tel:4077747771">Call Auto City Repair</a>
+
+  <script>
+    const form = document.getElementById("request-form");
+    const note = document.getElementById("form-note");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      note.textContent = "Demo only: in a live build this would send the request to the shop by email, CRM, or text alert.";
+    });
+  </script>
+</body>
+</html>
